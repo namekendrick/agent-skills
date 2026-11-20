@@ -1,6 +1,6 @@
 {
   "$schema": "https://anthropic.com/claude-code/marketplace.schema.json",
-  "name": "miindy",
+  "name": "agent-skills",
   "description": "Private skills pack: the flow pipeline plugin for product repos, and personal skills.",
   "owner": {
     "name": "namekendrick",

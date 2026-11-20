@@ -29,16 +29,16 @@ In the product's committed `.claude/settings.json`:
 ```json
 {
   "extraKnownMarketplaces": {
-    "miindy": {
+    "agent-skills": {
       "source": { "source": "github", "repo": "namekendrick/agent-skills" },
       "autoUpdate": true
     }
   },
-  "enabledPlugins": { "flow@miindy": true }
+  "enabledPlugins": { "flow@agent-skills": true }
 }
 ```
 
-Each machine also installs it once, after trusting the repo: `claude plugin install flow@miindy`. Plugins a repo declares don't load in cloud sessions; a product that relies on them needs committed copies instead (see the pack's README).
+Each machine also installs it once, after trusting the repo: `claude plugin install flow@agent-skills`. Plugins a repo declares don't load in cloud sessions; a product that relies on them needs committed copies instead (see the pack's README).
 
 ## Inside
 

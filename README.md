@@ -1,6 +1,6 @@
 # agent-skills
 
-A private Claude Code plugin marketplace named `miindy`, with two plugins:
+A private Claude Code plugin marketplace named `agent-skills`, with two plugins:
 
 | Plugin | What it holds | How it's enabled |
 |---|---|---|
@@ -12,7 +12,7 @@ Product-specific skills (`setup`, `verify`, the run and scaffold skills, vendore
 ## Layout
 
 ```text
-.claude-plugin/marketplace.json   the miindy catalog
+.claude-plugin/marketplace.json   the marketplace catalog
 plugins/flow/                     skills/, agents/, reference/ (shared procedure and the workflow contract)
 plugins/personal/                 skills/
 scripts/upstream_watch.py         compares mattpocock/skills with UPSTREAM.md's baseline
@@ -28,7 +28,7 @@ CHANGELOG.md  CREDITS.md  UPSTREAM.md
 
 ```sh
 claude plugin marketplace add namekendrick/agent-skills
-claude plugin install personal@miindy --scope user
+claude plugin install personal@agent-skills --scope user
 ```
 
 **Cloud sessions** don't load plugins a repo declares. A product that runs agents there would use committed copies instead, never both in one repo. That route isn't ready: `flow`'s skills reach their shared files through `${CLAUDE_PLUGIN_ROOT}`, which copies don't have.

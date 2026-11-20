@@ -3,7 +3,7 @@
 Skills for working with Claude, not for any one product. Enable this plugin at user scope only, so no product repo declares it:
 
 ```sh
-claude plugin install personal@miindy --scope user
+claude plugin install personal@agent-skills --scope user
 ```
 
 | Skill | Use it to |
