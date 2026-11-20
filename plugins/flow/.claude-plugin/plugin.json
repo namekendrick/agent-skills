@@ -1,0 +1,12 @@
+{
+  "name": "flow",
+  "version": "0.1.0",
+  "description": "The pipeline from idea to draft PR: grill, spec, Linear tickets, build, verify, review. Stack-neutral: each repo's docs/agents/workflow.md (contract 1) supplies its commands and policies.",
+  "author": {
+    "name": "namekendrick",
+    "url": "https://github.com/namekendrick"
+  },
+  "repository": "https://github.com/namekendrick/agent-skills",
+  "license": "MIT",
+  "keywords": ["pipeline", "linear", "spec", "tdd", "review", "worktrees"]
+}

@@ -1,0 +1,43 @@
+# Changelog
+
+Each plugin carries its own version in its `.claude-plugin/plugin.json`. Products enable `flow` with auto-update, so every release reaches them at their next session: bump the version for every change products should get, and say here what changed and whether a product repo has to act.
+
+## flow 0.1.0 (2026-11-20)
+
+First release. It replaces the copies of mattpocock/skills that each repo vendored and patched on its own. Reads workflow contract 1.
+
+### Added
+
+- **The workflow contract,** [`reference/contract-schema.md`](plugins/flow/reference/contract-schema.md): `docs/agents/workflow.md` with `contract: 1` holds each repo's stacks (paths, Check, Verify, Run, Prepare, rules, reviewers, evidence), its API contract, worktrees, concurrency classes, definition of done, branch and PR conventions, review rules and handoff mode. Pipeline skills read it instead of naming any stack's tools, and stop when it's missing or a different version.
+- **One ticket procedure,** [`reference/ticket-procedure.md`](plugins/flow/reference/ticket-procedure.md): claim, worktree, prepare, build, verify, review, land, report. `/implement` and `/implement-spec` both run it, so they can't drift apart.
+- **`reference/worktree.md` and `reference/evidence.md`:** the spec worktree on the Linear parent's branch, created with git and entered with EnterWorktree; and what counts as evidence, where it's kept and where it's shown.
+- **Agents:** `implementer` (its own worktree, `tdd` preloaded), and the read-only `spec-reviewer` and `standards-reviewer`, which now hold the review prompts and the smell baseline.
+- **`tdd/tests-swift.md`** and **`diagnosing-bugs/IOS-LOOPS.md`:** Swift Testing examples, and the simulator's versions of the feedback loops.
+
+### Changed, compared with the vendored copies
+
+- **`code-review` is now `spec-review`,** so Claude Code's built-in `/code-review` works again. It keeps the Spec and Standards axes, adds one axis per stack reviewer the contract names, and leaves bugs to the built-in review.
+- **`grill-with-docs` is merged into `grill-me`,** which adds `domain-modeling` whenever it runs in a repo.
+- **`implement` and `implement-spec`:** one spec is one branch, one worktree (`.claude/worktrees/<parent id>`) and one PR. The handoff mode comes from the contract: `commit-and-draft-pr` commits each ticket with `Fixes <id>`, pushes the spec branch and keeps a draft PR up to date, which stays a draft for you to mark ready unless the contract says otherwise; `uncommitted` keeps the old hand-off. The local review gate is `spec-review` plus the built-in `/code-review` at an explicit level (default `medium`), with at most two rounds of fixes. One session works on a spec at a time, and a re-run resumes the tickets that haven't landed. `implement-spec` starts a fresh `implementer` per ticket, respects the contract's concurrency classes, and lands tickets by fast-forward or cherry-pick.
+- **`to-spec`:** adds API Contract (with its compatibility stance), Platforms, Verification and Accessibility sections, and a size check against the PR size budget.
+- **`to-tickets`:** one stack per ticket with a `stack:<name>` label, the API contract ticket first, and the proof each ticket needs in its acceptance criteria. A breaking API change expands and moves every client in this spec; removing the old shape becomes a separate follow-up, gated on the oldest supported client. Tickets always hang off a published spec. Linear only.
+- **`pr`:** a Linear closing line for the landed tickets (the parent joins it once every ticket has landed), their acceptance criteria for reviewers without Linear access, evidence as the contract asks, and stack-neutral examples.
+- **`prototype`:** UI variants for web and native hosts, started with the stack's Run.
+- **`triage`, `wayfinder`, `domain-modeling`, `retro`:** point at the repo's agent docs and the workflow contract instead of `/setup-matt-pocock-skills`, and use Linear ids.
+- **Ported from upstream v1.3.2:** fresh-context subagents (`grilling`, `research`, `improve-codebase-architecture`, `codebase-design`'s design-it-twice, `wayfinder`), `grilling`'s "yes accepts your recommendation", `tdd`'s note on what each seam catches and misses, `diagnosing-bugs`' mutation check, `wayfinder`'s label, cross-reference and research-branch rules, and the `wizard/template.sh` fixes.
+
+### Removed
+
+- `ask-matt`, `setup-matt-pocock-skills` and `excalidraw-skill`.
+- The Codex `agents/openai.yaml` files, and the local-markdown, GitHub and GitLab tracker branches.
+
+### Moving a repo from vendored copies to `flow`
+
+1. Write `docs/agents/workflow.md` with `contract: 1` (examples in `contract-schema.md`), and keep `issue-tracker.md`, `triage-labels.md` and `domain.md`.
+2. Delete the vendored copies of every skill this pack ships, and their `skills-lock.json` entries. Keep product skills such as `setup`.
+3. Enable `flow@miindy` in `.claude/settings.json` (the `flow` README has the snippet), and install it once per machine.
+4. Pick the handoff mode. Moving from "never commit" to `commit-and-draft-pr` also wants the push guards in hooks and lefthook first.
+
+## personal 0.1.0 (2026-11-20)
+
+- `handoff`, `teach`, `to-questionnaire`, `wait-what` and `writing-for-agents`, from mattpocock/skills v1.3.2 in US English. `teach` gets upstream's workspace-path and quiz-order fixes.

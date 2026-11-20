@@ -1,0 +1,25 @@
+{
+  "$schema": "https://anthropic.com/claude-code/marketplace.schema.json",
+  "name": "miindy",
+  "description": "Private skills pack: the flow pipeline plugin for product repos, and personal skills.",
+  "owner": {
+    "name": "namekendrick",
+    "url": "https://github.com/namekendrick"
+  },
+  "plugins": [
+    {
+      "name": "flow",
+      "source": "./plugins/flow",
+      "description": "The pipeline from idea to draft PR: grill, spec, Linear tickets, build, verify, review. Stack-neutral; reads each repo's docs/agents/workflow.md.",
+      "category": "development",
+      "keywords": ["pipeline", "linear", "spec", "tdd", "review", "worktrees"]
+    },
+    {
+      "name": "personal",
+      "source": "./plugins/personal",
+      "description": "Personal skills, enabled at user scope only: handoff, teach, to-questionnaire, wait-what and writing-for-agents.",
+      "category": "productivity",
+      "keywords": ["handoff", "teaching", "questionnaire", "writing"]
+    }
+  ]
+}

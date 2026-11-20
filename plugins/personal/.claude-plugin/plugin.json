@@ -1,0 +1,12 @@
+{
+  "name": "personal",
+  "version": "0.1.0",
+  "description": "Personal skills, enabled at user scope only: handoff, teach, to-questionnaire, wait-what and writing-for-agents.",
+  "author": {
+    "name": "namekendrick",
+    "url": "https://github.com/namekendrick"
+  },
+  "repository": "https://github.com/namekendrick/agent-skills",
+  "license": "MIT",
+  "keywords": ["handoff", "teaching", "questionnaire", "writing"]
+}
