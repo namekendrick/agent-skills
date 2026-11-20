@@ -1,6 +1,6 @@
 # CLAUDE.md
 
-This repo is the `agent-skills` Claude Code marketplace: `plugins/flow` holds the pipeline skills and subagents that product repos enable, and `plugins/personal` holds user-scope skills. `README.md` covers the layout, installing and releasing; `UPSTREAM.md` covers porting from mattpocock/skills.
+This repo is the `namekendrick` Claude Code marketplace: `plugins/flow` holds the pipeline skills and subagents that product repos enable, and `plugins/personal` holds user-scope skills. `README.md` covers the layout, installing and releasing; `UPSTREAM.md` covers porting from mattpocock/skills.
 
 Commits follow `type(scope): subject`, with the plugin or skill as the scope (`feat(flow): …`, `fix(spec-review): …`).
 

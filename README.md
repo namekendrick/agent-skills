@@ -1,6 +1,6 @@
 # agent-skills
 
-A private Claude Code plugin marketplace named `agent-skills`, with two plugins:
+A private Claude Code plugin marketplace named `namekendrick`, with two plugins:
 
 | Plugin | What it holds | How it's enabled |
 |---|---|---|
@@ -28,7 +28,7 @@ CHANGELOG.md  CREDITS.md  UPSTREAM.md
 
 ```sh
 claude plugin marketplace add namekendrick/agent-skills
-claude plugin install personal@agent-skills --scope user
+claude plugin install personal@namekendrick --scope user
 ```
 
 **Cloud sessions** don't load plugins a repo declares. A product that runs agents there would use committed copies instead, never both in one repo. That route isn't ready: `flow`'s skills reach their shared files through `${CLAUDE_PLUGIN_ROOT}`, which copies don't have.
