@@ -2,6 +2,10 @@
 
 Each plugin carries its own version in its `.claude-plugin/plugin.json`. Products enable `flow` with auto-update, so every release reaches them at their next session: bump the version for every change products should get, and say here what changed and whether a product repo has to act.
 
+## Unreleased
+
+- **Upstream:** reviewed mattpocock/skills up to `abeeaf95` (2026-11-19) and moved the baseline there. Nothing to port: `implement-spec`'s fresh implementer per ticket was already in `flow` 0.1.0. Neither plugin changes, so neither version moves.
+
 ## flow 0.1.0 (2026-11-20)
 
 First release. It replaces the copies of mattpocock/skills that each repo vendored and patched on its own. Reads workflow contract 1.

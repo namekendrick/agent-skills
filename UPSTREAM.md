@@ -4,17 +4,20 @@ Most skills in this pack derive from [mattpocock/skills](https://github.com/matt
 
 ## Baseline
 
-Every derived skill matches upstream at this commit, plus this pack's own changes:
+Every upstream change to a derived skill up to this commit is ported or deliberately skipped:
 
-| Release | Commit | Committed | Recorded |
+| Upstream | Commit | Committed | Reviewed |
 |---|---|---|---|
-| v1.3.2 | [`d1478fcb`](https://github.com/mattpocock/skills/tree/d1478fcb140db0b93c0c8df17bcfd311844749d0) | 2026-10-29 | 2026-11-20 |
+| `main`, after v1.3.2 | [`abeeaf95`](https://github.com/mattpocock/skills/tree/abeeaf95660ba9e8b7c753eb38f441ca707a8823) | 2026-11-19 | 2026-11-20 |
 
-<!-- upstream-baseline: d1478fcb140db0b93c0c8df17bcfd311844749d0 -->
+<!-- upstream-baseline: abeeaf95660ba9e8b7c753eb38f441ca707a8823 -->
 
 The weekly [`upstream-watch`](.github/workflows/upstream-watch.yml) workflow reads the commit from the marker above, compares upstream's `main` with it, and keeps one issue labeled `upstream` listing what changed under upstream's `skills/`, grouped by the table below. Run it locally with `scripts/upstream_watch.py --dry-run`.
 
-The skills used to be vendored per repo, installed around 2026-10-06, between v1.3.1 and v1.3.2. Building this pack brought them up to v1.3.2: the fresh-context wording, `grilling`'s "yes accepts", `tdd`'s seam notes, `diagnosing-bugs`' mutation check, `wayfinder`'s label rules, `teach`'s path and quiz fixes, and `wizard/template.sh`'s fixes.
+### History
+
+- **v1.3.2, `d1478fcb` (2026-10-29), recorded 2026-11-20:** the pack's first base. The skills used to be vendored per repo, installed around 2026-10-06, between v1.3.1 and v1.3.2. Building this pack brought them up to v1.3.2: the fresh-context wording, `grilling`'s "yes accepts", `tdd`'s seam notes, `diagnosing-bugs`' mutation check, `wayfinder`'s label rules, `teach`'s path and quiz fixes, and `wizard/template.sh`'s fixes.
+- **`abeeaf95` (2026-11-19), reviewed 2026-11-20:** nothing to port. `implement-spec`'s one change, a fresh implementer subagent per ticket and for the review fixes ([#1342](https://github.com/mattpocock/skills/pull/1342)), was already in `flow` 0.1.0. The other changes are to in-progress skills this pack doesn't take (`chief-of-staff`, `software-factory`).
 
 ## What derives from what
 
