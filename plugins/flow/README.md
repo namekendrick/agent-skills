@@ -38,7 +38,7 @@ In the product's committed `.claude/settings.json`:
 }
 ```
 
-Each machine also installs it once, after trusting the repo: `claude plugin install flow@namekendrick`. Plugins a repo declares don't load in cloud sessions; a product that relies on them needs committed copies instead (see the pack's README).
+The setting takes effect on a machine that has installed `flow` once, at user scope and switched off there, so it stays out of folders that aren't products; the pack's README lists the commands under _On this machine_. Plugins a repo declares don't load in cloud sessions; a product that relies on them needs committed copies instead (see the pack's README).
 
 ## Inside
 

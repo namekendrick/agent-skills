@@ -24,12 +24,16 @@ CHANGELOG.md  CREDITS.md  UPSTREAM.md
 
 **In a product:** declare the marketplace and enable `flow` in `.claude/settings.json`; the [`flow` README](plugins/flow/README.md) has the snippet and lists the agent docs a product needs, chief among them `docs/agents/workflow.md`.
 
-**On this machine:**
+**On this machine,** once:
 
 ```sh
 claude plugin marketplace add namekendrick/agent-skills
 claude plugin install personal@namekendrick --scope user
+claude plugin install flow@namekendrick --scope user
+claude plugin disable flow@namekendrick --scope user
 ```
+
+`flow` is installed for the whole machine but switched off there, so it loads only in a product whose `.claude/settings.json` turns it on, worktrees included. Skip the install and a product's setting does nothing; skip the `disable` and `flow` loads in every session.
 
 **Cloud sessions** don't load plugins a repo declares. A product that runs agents there would use committed copies instead, never both in one repo. That route isn't ready: `flow`'s skills reach their shared files through `${CLAUDE_PLUGIN_ROOT}`, which copies don't have.
 

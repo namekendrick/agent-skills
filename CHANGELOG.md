@@ -5,6 +5,7 @@ Each plugin carries its own version in its `.claude-plugin/plugin.json`. Product
 ## Unreleased
 
 - **The marketplace is renamed `namekendrick`** (it was `miindy`, a name kept for an app; `agent-skills`, the repo's name, is reserved for Anthropic's marketplaces), so the plugins are now `flow@namekendrick` and `personal@namekendrick`. A product repo has to act: in `.claude/settings.json`, rename the `miindy` key under `extraKnownMarketplaces` to `namekendrick`, and `flow@miindy` under `enabledPlugins` to `flow@namekendrick`. Each machine runs `claude plugin marketplace remove miindy`, then `claude plugin marketplace add namekendrick/agent-skills`, then installs its plugins again under the new name. Neither plugin changes, so neither version moves.
+- **Installing `flow`:** each machine installs it at user scope and disables it there, as the README's _On this machine_ now shows, so it loads only in products whose `.claude/settings.json` turns it on, worktrees included. The `flow` README's old step left it on in every session. Neither plugin changes, so neither version moves.
 - **Upstream:** reviewed mattpocock/skills up to `abeeaf95` (2026-11-19) and moved the baseline there. Nothing to port: `implement-spec`'s fresh implementer per ticket was already in `flow` 0.1.0. Neither plugin changes, so neither version moves.
 
 ## flow 0.1.0 (2026-11-20)
@@ -40,7 +41,7 @@ First release. It replaces the copies of mattpocock/skills that each repo vendor
 
 1. Write `docs/agents/workflow.md` with `contract: 1` (examples in `contract-schema.md`), and keep `issue-tracker.md`, `triage-labels.md` and `domain.md`.
 2. Delete the vendored copies of every skill this pack ships, and their `skills-lock.json` entries. Keep product skills such as `setup`.
-3. Enable `flow@namekendrick` in `.claude/settings.json` (the `flow` README has the snippet), and install it once per machine.
+3. Enable `flow@namekendrick` in `.claude/settings.json` (the `flow` README has the snippet), and install it once per machine, switched off at user scope (the README's _On this machine_).
 4. Pick the handoff mode. Moving from "never commit" to `commit-and-draft-pr` also wants the push guards in hooks and lefthook first.
 
 ## personal 0.1.0 (2026-11-20)
