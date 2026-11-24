@@ -54,7 +54,7 @@ Then check its state:
 - **`commit-and-draft-pr`:** fetch, and fast-forward the spec branch if its remote branch is ahead (the human or CI may have pushed fixes). If they've diverged, hand back. Uncommitted changes on a resume are the ticket's own earlier work: keep them and carry on. Any other uncommitted change: hand back, and say what's there.
 - **`uncommitted`:** uncommitted changes are earlier tickets awaiting the human's review. `/implement` builds on top of them and never stashes, resets, discards or reformats them. `/implement-spec` needs a clean tree to merge into, so it hands back.
 
-**An `implementer` subagent** already runs in a worktree of its own. Before building, it confirms that its `HEAD` contains the integration tip named in its brief, and resets onto that tip if not.
+**An `implementer` subagent** already runs in a worktree of its own. Before building, it confirms that its `HEAD` contains the spec branch's tip, and resets onto the branch if not.
 
 ## 3. Prepare
 
@@ -119,4 +119,4 @@ Leave the ticket in progress and assigned. In `commit-and-draft-pr` mode, Linear
 
 - **`/implement`** posts one comment on its ticket, starting with `Landed on <spec branch>` so later runs can tell the ticket has landed: then what was built; how it was verified, with the checks that ran and their results and the evidence [evidence.md](evidence.md) asks for; what the review left open; and the commit and PR link, when there is one.
 - **`/implement-spec`** posts one such comment on every ticket that landed in its run, at the end.
-- **An `implementer` subagent** reports back in under 200 words: its branch, its commits, the checks it ran with their results, its evidence paths, and anything open or out of scope.
+- **An `implementer` subagent** reports back in under 200 words: its branch, its commits, the checks it ran with their results, its evidence paths, and anything open or out of scope. A **Tools** list follows, outside that limit: each surprise in the tools, the environment or a dependency that cost it time, with what it saw, the cause if it knows, and what got past it, including any setting it changed and put back. Write "none" when there were none.

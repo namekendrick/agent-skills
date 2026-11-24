@@ -8,6 +8,18 @@ Each plugin carries its own version in its `.claude-plugin/plugin.json`. Product
 - **Installing `flow`:** each machine installs it at user scope and disables it there, as the README's _On this machine_ now shows, so it loads only in products whose `.claude/settings.json` turns it on, worktrees included. The `flow` README's old step left it on in every session. Neither plugin changes, so neither version moves.
 - **Upstream:** reviewed mattpocock/skills up to `abeeaf95` (2026-11-19) and moved the baseline there. Nothing to port: `implement-spec`'s fresh implementer per ticket was already in `flow` 0.1.0. Neither plugin changes, so neither version moves.
 
+## flow 0.2.0 (2026-11-24)
+
+From the retro of the first spec built end to end. Reads workflow contract 1, and a product repo has nothing to do.
+
+### Changed
+
+- **`implement-spec`** keeps what subagents learn about the tools: an `implementer`'s report ends with a **Tools** list, the orchestrator adds it to `tools.md` in the notes folder, every later subagent reads it, and the user hears which lines belong in the repo's docs. Before, a finding made at 1 a.m. was made again at 4.
+- **Exploration** settles facts nobody has measured and contradictions between the spec and the code. A map of the code is left out: an implementer reads the code it changes anyway.
+- **An `implementer` checks its base** against the spec branch's name. A brief carried the tip's hash, which could be mistyped.
+- **`to-tickets`** gives a rename or a move across many files its own ticket, ahead of the slices that use it.
+- **`to-spec`** commits the glossary and ADR changes an interview leaves uncommitted on the spec's branch, in `commit-and-draft-pr` mode, so the spec's worktrees have them.
+
 ## flow 0.1.0 (2026-11-20)
 
 First release. It replaces the copies of mattpocock/skills that each repo vendored and patched on its own. Reads workflow contract 1.

@@ -25,6 +25,18 @@ Read first:
 
 5. Write the spec using the template below, then publish it as a Linear issue the way the tracker doc says, with the `ready-for-agent` triage label and no further triage. When the conversation started from an existing issue, publish into that issue the way the tracker doc describes, so it keeps its identifier, edges and branch.
 
+6. In `commit-and-draft-pr` mode, put the glossary and ADR changes the interview left uncommitted on the spec's branch (the contract's **Branch**), so every worktree that builds the spec has them. `git status --short` lists them; with none, you're done. In the checkout that holds them, one command at a time:
+
+   ```sh
+   git fetch origin
+   git switch --no-track -c <spec branch> origin/<base>
+   git add <those files, and nothing else>
+   git commit -m "<a subject in the contract's Commits format>"
+   git switch -
+   ```
+
+   Uncommitted files travel with a switch, so the checkout ends on the branch it started from, holding everything but those documents. Leave the closing line off the message: it would mark the spec landed. If git refuses a command, return to the starting branch with the files as they are, and tell the user.
+
 <spec-template>
 
 ## Problem Statement

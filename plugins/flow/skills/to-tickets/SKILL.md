@@ -34,7 +34,7 @@ Break the work into **tracer bullet** tickets.
 - Each slice lives in ONE stack and cuts a narrow but COMPLETE path through every layer of that stack (data, logic, UI, tests): vertical, NOT a horizontal slice of one layer
 - A completed slice is demoable or verifiable on its own, with the proof the contract's Definition of done asks for this kind of change, and its stack's **Evidence**
 - Each slice is sized to fit in a single fresh context window
-- Any prefactoring should be done first
+- Any prefactoring should be done first. A rename or a move across many files is a ticket of its own, ahead of the slices that use it: inside a slice, it takes the context the slice needs
 
 </vertical-slice-rules>
 
