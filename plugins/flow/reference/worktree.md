@@ -35,16 +35,20 @@ The spec worktree stays until its PR merges, or until the human has reviewed the
 
 `implementer` runs with `isolation: worktree`, so Claude Code creates a worktree and branch for each one:
 
-- from the session's current `HEAD` when the repo sets `"worktree": { "baseRef": "head" }`, which is the integration tip when `/implement-spec` runs inside the spec worktree;
+- from the session's current `HEAD` when the repo sets `"worktree": { "baseRef": "head" }`, which is the spec branch's tip when `/implement-spec` runs inside the spec worktree;
 - from the remote's default branch otherwise.
 
-Either way, the implementer checks before building:
+Either way, the implementer checks before building, by the branch's name, which every worktree of the repo resolves to its tip:
 
 ```sh
-git merge-base --is-ancestor <integration tip> HEAD || git reset --hard <integration tip>
+git merge-base --is-ancestor <spec branch> HEAD
 ```
 
-The reset is safe because the worktree is new and holds nothing yet.
+If that fails, it resets, which is safe because the worktree is new and holds nothing yet:
+
+```sh
+git reset --hard <spec branch>
+```
 
 ### Clean up
 
