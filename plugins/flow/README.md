@@ -13,14 +13,14 @@ The pipeline from an idea to a draft pull request, for any product repo that com
 | Review | `spec-review`, plus the built-in `/code-review` | Spec, Standards and stack axes; bugs. At most two rounds of fixes |
 | PR | `pr`, run by the procedure | Commits with `Fixes <id>`, and a draft PR with acceptance criteria and evidence; or uncommitted work, if the contract says so |
 
-On-ramps and upkeep: `diagnosing-bugs`, `triage`, `improve-codebase-architecture`, `retro`, `wizard`, `prototype`, `research`, `codebase-design`, `domain-modeling`, `grilling`, `tdd`.
+On-ramps and upkeep: `diagnosing-bugs`, `triage`, `improve-codebase-architecture`, `retro`, `wizard`, `prototype`, `research`, `add-transcript`, `codebase-design`, `domain-modeling`, `grilling`, `tdd`.
 
 ## What a product repo needs
 
 - **`docs/agents/workflow.md`** with `contract: 1` front matter. [`reference/contract-schema.md`](reference/contract-schema.md) defines it and has two complete examples.
 - **`docs/agents/issue-tracker.md`**, **`triage-labels.md`** and **`domain.md`**: how this repo talks to Linear (the workspace check, the project, the Implementation and Wayfinding operations), the triage label strings, and where the glossary and ADRs live.
 - **A Linear MCP server** in the session, as the tracker doc names it.
-- **Optional:** a root project skill named `verify` (the ticket procedure calls it when present); `REVIEW.md`; `"worktree": { "baseRef": "head" }` in `.claude/settings.json`, so `implementer` worktrees branch from the spec branch; `.worktreeinclude` for gitignored files a worktree needs.
+- **Optional:** a root project skill named `verify` (the ticket procedure calls it when present); `REVIEW.md`; `"worktree": { "baseRef": "head" }` in `.claude/settings.json`, so `implementer` worktrees branch from the spec branch; `.worktreeinclude` for gitignored files a worktree needs; `docs/reference/README.md` and `MANIFEST.md`, a reference corpus for `/add-transcript` to file transcripts into (it also needs `yt-dlp` on the machine).
 
 ## Enabling it in a product
 
@@ -42,7 +42,7 @@ The setting takes effect on a machine that has installed `flow` once, at user sc
 
 ## Inside
 
-- **`skills/`**: 19 skills. The user-invoked ones (`/grill-me`, `/wayfinder`, `/to-spec`, `/to-tickets`, `/implement`, `/implement-spec`, `/triage`, `/improve-codebase-architecture`, `/retro`) cost no context until you run them.
+- **`skills/`**: 20 skills. The user-invoked ones (`/grill-me`, `/wayfinder`, `/to-spec`, `/to-tickets`, `/implement`, `/implement-spec`, `/triage`, `/improve-codebase-architecture`, `/retro`, `/add-transcript`) cost no context until you run them.
 - **`agents/`**: `implementer` (a worktree of its own, `tdd` preloaded), and the read-only `spec-reviewer` and `standards-reviewer`.
 - **`reference/`**: shared by several skills through `${CLAUDE_PLUGIN_ROOT}`:
   - [`ticket-procedure.md`](reference/ticket-procedure.md): claim → worktree → prepare → build → verify → review → land → report. `/implement` and `/implement-spec` both run it.

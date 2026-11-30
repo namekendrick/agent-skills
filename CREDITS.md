@@ -10,7 +10,7 @@ The upstream copyright and permission notice is kept in [`LICENSE`](LICENSE), an
 >
 > Copyright (c) 2026 Matt Pocock
 
-The rewrites, the shared reference files in `plugins/flow/reference/`, the three `flow` agents and the upstream-watch tooling are this pack's own work, built on that base.
+The rewrites, the shared reference files in `plugins/flow/reference/`, the three `flow` agents and the upstream-watch tooling are this pack's own work, built on that base. `flow`'s `add-transcript` is this pack's own too, with no upstream.
 
 ## HumanLayer's show-me
 

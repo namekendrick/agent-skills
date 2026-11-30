@@ -8,6 +8,15 @@ Each plugin carries its own version in its `.claude-plugin/plugin.json`. Product
 - **Installing `flow`:** each machine installs it at user scope and disables it there, as the README's _On this machine_ now shows, so it loads only in products whose `.claude/settings.json` turns it on, worktrees included. The `flow` README's old step left it on in every session. Neither plugin changes, so neither version moves.
 - **Upstream:** reviewed mattpocock/skills up to `abeeaf95` (2026-11-19) and moved the baseline there. Nothing to port: `implement-spec`'s fresh implementer per ticket was already in `flow` 0.1.0. Neither plugin changes, so neither version moves.
 
+## flow 0.3.0 (2026-11-30)
+
+Adds `/add-transcript`. Reads workflow contract 1, and a product repo has nothing to do unless it wants a reference corpus.
+
+### Added
+
+- **`/add-transcript <url>…`** files YouTube videos in the repo's reference corpus: it fetches each video's captions with `yt-dlp`, files the transcript under its channel, writes a summary of the whole conversation, and adds the video's row to `docs/reference/MANIFEST.md`. Several URLs get one subagent each, with a fresh context window, and a single manifest update at the end. It reads `docs/reference/README.md` first and stops in a repo that has none.
+- It replaces the copies that product repos kept under `.claude/skills/`, which had drifted apart; it starts from the newest of them. When no captions land, its script now prints yt-dlp's error, so a rate limit no longer reads as a video without captions. Its topic search now reads a corpus kept out of git, which it used to skip entirely, and its manifest check no longer trips on a blank line after the table.
+
 ## flow 0.2.0 (2026-11-24)
 
 From the retro of the first spec built end to end. Reads workflow contract 1, and a product repo has nothing to do.
