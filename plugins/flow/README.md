@@ -20,7 +20,7 @@ On-ramps and upkeep: `diagnosing-bugs`, `triage`, `improve-codebase-architecture
 - **`docs/agents/workflow.md`** with `contract: 1` front matter. [`reference/contract-schema.md`](reference/contract-schema.md) defines it and has two complete examples.
 - **`docs/agents/issue-tracker.md`**, **`triage-labels.md`** and **`domain.md`**: how this repo talks to Linear (the workspace check, the project, the Implementation and Wayfinding operations), the triage label strings, and where the glossary and ADRs live.
 - **A Linear MCP server** in the session, as the tracker doc names it.
-- **Optional:** a root project skill named `verify` (the ticket procedure calls it when present); `REVIEW.md`; `"worktree": { "baseRef": "head" }` in `.claude/settings.json`, so `implementer` worktrees branch from the spec branch; `.worktreeinclude` for gitignored files a worktree needs; `docs/reference/README.md` and `MANIFEST.md`, a reference corpus for `/add-transcript` to file transcripts into (it also needs `yt-dlp` on the machine).
+- **Optional:** a root project skill named `verify` (the ticket procedure calls it when present); `REVIEW.md`; `"worktree": { "baseRef": "head" }` in `.claude/settings.json`, so `implementer` worktrees branch from the spec branch; `.worktreeinclude` for gitignored files a worktree needs; `docs/reference/README.md` and `MANIFEST.md`, a reference corpus for `/add-transcript` to file talks into (it also needs `uv`, `deno` and `ffmpeg` on an Apple Silicon Mac, to transcribe each talk locally).
 
 ## Enabling it in a product
 

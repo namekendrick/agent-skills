@@ -8,6 +8,33 @@ Each plugin carries its own version in its `.claude-plugin/plugin.json`. Product
 - **Installing `flow`:** each machine installs it at user scope and disables it there, as the README's _On this machine_ now shows, so it loads only in products whose `.claude/settings.json` turns it on, worktrees included. The `flow` README's old step left it on in every session. Neither plugin changes, so neither version moves.
 - **Upstream:** reviewed mattpocock/skills up to `abeeaf95` (2026-11-19) and moved the baseline there. Nothing to port: `implement-spec`'s fresh implementer per ticket was already in `flow` 0.1.0. Neither plugin changes, so neither version moves.
 
+## flow 0.4.0 (2026-11-30)
+
+`/add-transcript` transcribes each talk on the machine and gives it a folder of its own. Reads workflow contract 1. A product repo with a reference corpus has two files to change, under **Moving a corpus to talk folders**; any other repo has nothing to do.
+
+### Changed
+
+- **Local transcription is the standard.** `fetch-transcript.py` downloads a video's audio and metadata in one `yt-dlp` call, transcribes the audio with `mlx-whisper` (`whisper-large-v3-turbo`), and deletes the audio. It replaces the caption download, which YouTube answered with HTTP 429 for over two hours on 2026-11-30 while audio and metadata went through. A transcript made this way carries `source: whisper-large-v3-turbo`, a note under its title saying how it was made and which spellings it was given, and paragraphs cut at the speaker's pauses. `--captions` still takes YouTube's captions, when the user asks for them.
+- **Every talk gets a talk folder,** `transcripts/<channel>/<title>/` or `transcripts/_other/<channel>/<title>/`, holding its `transcript.md` and its slides. Renaming a talk means renaming its folder. A flat `<title>.md` transcript stays where it is.
+- **The main agent runs every fetch itself, one URL at a time,** before any subagent starts. Before, each subagent fetched its own, so requests and their retries went out in parallel. `yt-dlp` runs with its plain defaults, logged out, whatever config or plugins the machine has. A block (HTTP 429 or 403, a sign-in wall, a bot challenge) ends the fetching, and the next attempt is the user's call. Cookies, browser impersonation, proxies and PO-token plugins are out of bounds.
+- **One summary agent per talk,** even for a single URL, writes the summary from the transcript and every slide. It spells names as the slides do, marks a figure that only a slide carries as shown, lists each disagreement between the talk and its slides under Caveats, and labels the through-line `**Through-line:**`.
+- **Verification** proves the body unchanged against a build copy the script saves outside the repo, measures line widths in characters (a byte count reads an en dash as three), and checks one slide's figures against the summary. The quote check and the name search now read the body alone: run on the whole file, the quote check found every quote in the summary that held it, and could not fail.
+
+### Added
+
+- **Slides:** `--slides <folder>` copies a folder of screenshots into the talk folder as `slide-01.png` onward, in the order they were captured, and leaves the originals in place. The order comes from the time in each macOS screenshot name, since those names sort wrongly as text; every copy's checksum is verified. `--slides <folder> --into <talk folder>` adds slides to a talk already fetched.
+- **A quality report** after each transcription: words a minute, how much of the video the speech covers, the longest gaps, the opening segments, the segments dropped as failed, doubtful segments and repeated phrases. The main agent reads it before handing the talk off.
+- **`--check`** names each missing dependency with how to get it, and says what the first run still has to download.
+
+### What each machine needs
+
+`uv`, `deno` and `ffmpeg`, on an Apple Silicon Mac. `yt-dlp` and `mlx-whisper` run through `uvx`, out of uv's cache, so a `yt-dlp` installed any other way goes unused. The first transcription on a machine installs `mlx-whisper` with PyTorch (about 1.3 GB) and downloads the model (1.6 GB) into the Hugging Face cache; the skill tells the user before it does.
+
+### Moving a corpus to talk folders
+
+1. **`docs/reference/README.md`:** adopt the talk-folder layout, `transcripts/<channel>/<title>/transcript.md` and `transcripts/_other/<channel>/<title>/transcript.md`, with a talk's slides beside its transcript as `slide-NN.<ext>`. Say that a transcript's `source:` names YouTube's captions or a local Whisper run, and that transcripts filed before this stay flat. Where the corpus is kept out of git, check that the ignore rule covers a talk's slides too.
+2. **`docs/reference/MANIFEST.md`:** limit the generator under **Regenerating this table** to `transcripts/` and `documents/`, for example `git ls-files -oi --exclude-standard -- docs/reference/transcripts docs/reference/documents` in place of `-- docs/reference`. A generator that reads all of `docs/reference/` gives a row to any other untracked Markdown there, such as the index of a folder of captures. A talk's row now ends in `<title>/transcript.md`.
+
 ## flow 0.3.0 (2026-11-30)
 
 Adds `/add-transcript`. Reads workflow contract 1, and a product repo has nothing to do unless it wants a reference corpus.
